@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BREAKER - รองเท้าสนีกเกอร์พรีเมียม</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">✅</div>
+        <div class="success-text">สำเร็จ!</div>
+    </div>
+
+    <!-- Notification Badge -->
+    <div class="notification-badge" id="notificationBadge"></div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <nav id="navbar">
+        <div class="logo">BREAKER</div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#products">สินค้า</a></li>
+            <li><a href="#about">เกี่ยวกับเรา</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+            <li class="user-info" id="userInfo">
+                <div class="user-avatar">👤</div>
+                <span id="userName"></span>
+                <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+            </li>
+            <li id="loginBtn">
+                <button class="login-btn" onclick="openLoginModal()">เข้าสู่ระบบ</button>
+            </li>
+            <li>
+                <button class="cart-btn" onclick="openCart()">
+                    🛒 ตะกร้า
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>ก้าวสู่อนาคต</h1>
+            <p>รองเท้าสนีกเกอร์พรีเมียม สำหรับไลฟ์สไตล์สมัยใหม่</p>
+            <a href="#products" class="cta-button">ช้อปเลย</a>
+        </div>
+    </section>
+
+    <section class="featured" id="products">
+        <h2 class="section-title">คอลเลคชั่นแนะนำ</h2>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('all')">ทั้งหมด</button>
+            <button class="filter-btn" onclick="filterProducts('new')">สินค้าใหม่</button>
+            <button class="filter-btn" onclick="filterProducts('hot')">สินค้าฮิต</button>
+            <button class="filter-btn" onclick="filterProducts('sale')">ลดราคา</button>
+        </div>
+        <div class="products-grid">
+            <div class="product-card" data-category="new">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-tag">ใหม่</div>
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">AIR BREAKER X1</div>
+                    <div class="product-price">฿4,990</div>
+                    <button class="add-to-cart" onclick="addToCart('AIR BREAKER X1', 4990)">เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="hot">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-tag">ฮิต</div>
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">URBAN RUNNER PRO</div>
+                    <div class="product-price">฿5,490</div>
+                    <button class="add-to-cart" onclick="addToCart('URBAN RUNNER PRO', 5490)">เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="sale">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-tag">ลดราคา</div>
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">STREET LEGEND V2</div>
+                    <div class="product-price">฿3,990</div>
+                    <button class="add-to-cart" onclick="addToCart('STREET LEGEND V2', 3990)">เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="all">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">CLASSIC BREAKER</div>
+                    <div class="product-price">฿4,290</div>
+                    <button class="add-to-cart" onclick="addToCart('CLASSIC BREAKER', 4290)">เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="new">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-tag">ใหม่</div>
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">SPEED RACER X</div>
+                    <div class="product-price">฿5,990</div>
+                    <button class="add-to-cart" onclick="addToCart('SPEED RACER X', 5990)">เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="hot">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-tag">ฮิต</div>
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">COMFORT CLOUD</div>
+                    <div class="product-price">฿4,590</div>
+                    <button class="add-to-cart" onclick="addToCart('COMFORT CLOUD', 4590)">เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="about">
+        <h2 class="section-title">ทำไมต้องเลือกเรา</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">คุณภาพพรีเมียม</div>
+                <div class="feature-desc">ผลิตจากวัสดุคุณภาพดีที่สุด เพื่อความสบายและทนทาน</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-title">ดีไซน์เฉพาะตัว</div>
+                <div class="feature-desc">โดดเด่นด้วยคอลเลคชั่นพิเศษและจำนวนจำกัด</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-title">จัดส่งฟรี</div>
+                <div class="feature-desc">จัดส่งรวดเร็วและฟรีสำหรับคำสั่งซื้อเกิน ฿2,000</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💎</div>
+                <div class="feature-title">ของแท้ 100%</div>
+                <div class="feature-desc">สินค้าแท้ทุกชิ้น พร้อมรับประกันตลอดชีพ</div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🐦</a>
+            <a href="#">💬</a>
+        </div>
+        <p>&copy; 2025 BREAKER. สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <!-- Login/Register Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2 id="authTitle">เข้าสู่ระบบ</h2>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <label>ชื่อ-นามสกุล</label>
+                    <input type="text" id="fullName" placeholder="กรอกชื่อ-นามสกุล">
+                </div>
+                <div class="form-group">
+                    <label>อีเมล</label>
+                    <input type="email" id="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>รหัสผ่าน</label>
+                    <input type="password" id="password" placeholder="รหัสผ่าน" required>
+                </div>
+                <button type="submit" class="submit-btn" id="authBtn">เข้าสู่ระบบ</button>
+            </form>
+            <div class="switch-mode">
+                <span id="switchText">ยังไม่มีบัญชี?</span>
+                <a onclick="toggleAuthMode()">สมัครสมาชิก</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCart()">&times;</span>
+            <h2>ตะกร้าสินค้า</h2>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">ตะกร้าสินค้าว่างเปล่า</div>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                รวมทั้งหมด: <span id="totalAmount">฿0</span>
+            </div>
+            <button class="submit-btn" onclick="proceedToCheckout()" id="checkoutBtn" style="display: none;">ดำเนินการชำระเงิน</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+            <h2>ข้อมูลการจัดส่ง</h2>
+            <form onsubmit="confirmCheckout(event)">
+                <div class="form-group">
+                    <label>ชื่อผู้รับ</label>
+                    <input type="text" id="receiverName" placeholder="ชื่อ-นามสกุล ผู้รับ" required>
+                </div>
+                <div class="form-group">
+                    <label>เบอร์โทรศัพท์</label>
+                    <input type="tel" id="phone" placeholder="0xx-xxx-xxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>ที่อยู่จัดส่ง</label>
+                    <input type="text" id="address" placeholder="บ้านเลขที่ ถนน" required>
+                </div>
+                <div class="form-group">
+                    <label>แขวง/ตำบล</label>
+                    <input type="text" id="subdistrict" placeholder="แขวง/ตำบล" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>เขต/อำเภอ</label>
+                        <input type="text" id="district" placeholder="เขต/อำเภอ" required>
+                    </div>
+                    <div class="form-group">
+                        <label>จังหวัด</label>
+                        <input type="text" id="province" placeholder="จังหวัด" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>รหัสไปรษณีย์</label>
+                    <input type="text" id="zipcode" placeholder="xxxxx" maxlength="5" required>
+                </div>
+                <div class="cart-total">
+                    รวมทั้งหมด: <span id="checkoutTotal">฿0</span>
+                </div>
+                <button type="submit" class="submit-btn">ยืนยันและชำระเงิน</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+            <h2>ชำระเงิน</h2>
+            <form onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label>เลือกวิธีชำระเงิน</label>
+                    <div class="payment-methods">
+                        <div class="payment-method active" onclick="selectPayment(this, 'credit')">
+                            <div class="payment-method-icon">💳</div>
+                            <div>บัตรเครดิต</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment(this, 'promptpay')">
+                            <div class="payment-method-icon">📱</div>
+                            <div>พร้อมเพย์</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment(this, 'bank')">
+                            <div class="payment-method-icon">🏦</div>
+                            <div>โอนธนาคาร</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="creditCardForm">
+                    <div class="form-group">
+                        <label>หมายเลขบัตร</label>
+                        <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="form-group">
+                        <label>ชื่อบนบัตร</label>
+                        <input type="text" id="cardName" placeholder="ชื่อบนบัตร">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>วันหมดอายุ</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="cvv" placeholder="000" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+                <div id="promptpayForm" style="display: none;">
+                    <div class="promptpay-qr">
+                        <h3 style="color: #333; margin-bottom: 15px;">สแกน QR Code เพื่อชำระเงิน</h3>
+                        <img src="https://promptpay.io/0821867812.png" alt="PromptPay QR Code" id="qrCode">
+                        <div class="promptpay-number">📱 082-186-7812</div>
+                        <div class="promptpay-amount" id="promptpayAmount">฿0</div>
+                        <div class="promptpay-instructions" style="color: #666;">
+                            <strong style="display: block; margin-bottom: 10px; color: #333;">วิธีชำระเงิน:</strong>
+                            <ol style="padding-left: 20px;">
+                                <li>เปิดแอพธนาคารหรือแอพกระเป๋าเงินอิเล็กทรอนิกส์</li>
+                                <li>เลือกเมนู "สแกน QR" หรือ "พร้อมเพย์"</li>
+                                <li>สแกน QR Code ด้านบน</li>
+                                <li>ตรวจสอบจำนวนเงินให้ถูกต้อง</li>
+                                <li>ยืนยันการโอนเงิน</li>
+                                <li>อัปโหลดสลิปการโอนเงินด้านล่าง</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="upload-slip">
+                        <label style="color: #aaa; display: block; margin-bottom: 10px;">อัปโหลดสลิปการโอนเงิน</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="slipUpload" class="file-upload-input" accept="image/*" onchange="handleFileUpload(this)">
+                            <label for="slipUpload" class="file-upload-label" id="fileLabel">
+                                📎 คลิกเพื่ออัปโหลดสลิป
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div id="bankTransferForm" style="display: none;">
+                    <div class="bank-transfer-info">
+                        <h3 style="margin-bottom: 20px; text-align: center;">ข้อมูลบัญชีสำหรับโอนเงิน</h3>
+                        <div class="bank-info-item">
+                            <span class="bank-info-label">ธนาคาร:</span>
+                            <span class="bank-info-value">ธนาคารกสิกรไทย</span>
+                        </div>
+                        <div class="bank-info-item">
+                            <span class="bank-info-label">ชื่อบัญชี:</span>
+                            <span class="bank-info-value">บริษัท BREAKER จำกัด</span>
+                        </div>
+                        <div class="bank-info-item">
+                            <span class="bank-info-label">เลขที่บัญชี:</span>
+                            <span class="bank-info-value">xxx-x-xxxxx-x</span>
+                        </div>
+                        <div class="bank-info-item">
+                            <span class="bank-info-label">ประเภทบัญชี:</span>
+                            <span class="bank-info-value">ออมทรัพย์</span>
+                        </div>
+                        <div class="bank-info-item">
+                            <span class="bank-info-label">จำนวนเงินที่ต้องโอน:</span>
+                            <span class="bank-info-value" id="bankTransferAmount">฿0</span>
+                        </div>
+                    </div>
+                    <div class="upload-slip">
+                        <label style="color: #aaa; display: block; margin-bottom: 10px;">อัปโหลดสลิปการโอนเงิน</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="bankSlipUpload" class="file-upload-input" accept="image/*" onchange="handleFileUpload(this)">
+                            <label for="bankSlipUpload" class="file-upload-label" id="bankFileLabel">
+                                📎 คลิกเพื่ออัปโหลดสลิป
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-total">
+                    ยอดชำระทั้งหมด: <span id="paymentTotal">฿0</span>
+                </div>
+                <button type="submit" class="submit-btn">ยืนยันการชำระเงิน</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
